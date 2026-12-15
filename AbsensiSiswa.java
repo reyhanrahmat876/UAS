@@ -31,7 +31,7 @@ public class AbsensiSiswa extends JFrame {
     private final List<String[]> absen = new ArrayList<>();
 
     // Tab Data Siswa
-    private JTextField txtNis, txtNama, txtKelas;
+    private JTextField txtNim, txtNama, txtKelas;
     private DefaultTableModel modelSiswa;
     private JTable tblSiswa;
 
@@ -73,14 +73,14 @@ public class AbsensiSiswa extends JFrame {
         panel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
         JPanel form = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 4));
-        txtNis = new JTextField(10);
+        txtNim = new JTextField(10);
         txtNama = new JTextField(18);
         txtKelas = new JTextField(6);
         JButton btnTambah = new JButton("Tambah");
         JButton btnHapus = new JButton("Hapus Terpilih");
 
         form.add(new JLabel("NIM:"));
-        form.add(txtNis);
+        form.add(txtNim);
         form.add(new JLabel("Nama:"));
         form.add(txtNama);
         form.add(new JLabel("Kelas:"));
@@ -106,27 +106,27 @@ public class AbsensiSiswa extends JFrame {
     }
 
     private void tambahSiswa() {
-        String nis = bersihkan(txtNis.getText());
+        String nim = bersihkan(txtNim.getText());
         String nama = bersihkan(txtNama.getText());
         String kelas = bersihkan(txtKelas.getText()).toUpperCase();
 
-        if (nis.isEmpty() || nama.isEmpty() || kelas.isEmpty()) {
+        if (nim.isEmpty() || nama.isEmpty() || kelas.isEmpty()) {
             pesan("NIM, Nama, dan Kelas wajib diisi.");
             return;
         }
         for (String[] s : siswa) {
-            if (s[0].equals(nis)) {
-                pesan("NIM " + nis + " sudah terdaftar.");
+            if (s[0].equals(nim)) {
+                pesan("NIM " + nim + " sudah terdaftar.");
                 return;
             }
         }
-        siswa.add(new String[]{nis, nama, kelas});
+        siswa.add(new String[]{nim, nama, kelas});
         simpanSiswa();
         refreshTabelSiswa();
         refreshKelas();
-        txtNis.setText("");
+        txtNim.setText("");
         txtNama.setText("");
-        txtNis.requestFocus();
+        txtNim.requestFocus();
     }
 
     private void hapusSiswa() {
